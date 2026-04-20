@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Form Anggota</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="form.html">Form</a>
+    <a href="gallery.html">Multimedia</a>
+</nav>
+
+<h2>Form Pendaftaran</h2>
+
+<form id="formAnggota">
+    <input type="text" id="nama" placeholder="Nama" required>
+    <input type="email" id="email" placeholder="Email" required>
+
+    <select id="minat">
+        <option>Web Development</option>
+        <option>Cyber Security</option>
+        <option>Data Science</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
+
+<div id="output"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
