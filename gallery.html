@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multimedia — Tech Community</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="form.html">Form</a>
+    <a href="gallery.html" class="active">Multimedia</a>
+</nav>
+
+<div class="container">
+
+    <h1>Galeri Multimedia</h1>
+    <p>Kumpulan foto, video, dan audio dari kegiatan Tech Community.</p>
+
+    <!-- 1. GAMBAR -->
+    <div class="media-section">
+        <h2>📷 Galeri Foto</h2>
+
+        <img id="gambarUtama"
+            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+            alt="Foto komunitas"
+            class="gallery-main">
+
+        <p class="gallery-caption" id="keteranganGambar">Tech Community — Workspace</p>
+
+        <div class="thumb-row">
+            <img class="active"
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=150&q=70"
+                onclick="gantiGambar(this,'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80','Tech Community — Workspace')"
+                alt="Workspace">
+            <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=150&q=70"
+                onclick="gantiGambar(this,'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80','Sesi Diskusi Tim')"
+                alt="Diskusi">
+            <img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=150&q=70"
+                onclick="gantiGambar(this,'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80','Hackathon')"
+                alt="Hackathon">
+            <img
+                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=150&q=70"
+                onclick="gantiGambar(this,'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','Workshop Coding')"
+                alt="Workshop">
+        </div>
+
+        <div style="text-align:center;">
+            <button class="btn-secondary" onclick="infoGambar()">ℹ Info Foto</button>
+        </div>
+    </div>
+
+    <!-- 2. VIDEO -->
+    <div class="media-section">
+        <h2>🎬 Video Edukasi</h2>
+
+        <div class="video-wrap">
+            <iframe
+                src="https://www.youtube.com/embed/qz0aGYrrlhU"
+                title="HTML & CSS Full Course — freeCodeCamp"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p style="text-align:left; margin:0 0 14px;">
+            <strong style="color:#1e293b;">HTML & CSS Full Course</strong> — freeCodeCamp.<br>
+            Tutorial lengkap HTML &amp; CSS untuk pemula yang ingin memulai perjalanan di dunia Web Development.
+        </p>
+
+        <button class="btn-secondary" onclick="infoVideo()">ℹ Info Video</button>
+    </div>
+
+    <!-- 3. AUDIO -->
+    <div class="media-section">
+        <h2>🎙️ Audio Podcast</h2>
+
+        <p style="text-align:left; margin:0 0 6px;"><strong>Episode 01 — Intro to Web Development</strong></p>
+        <div class="audio-controls">
+            <audio id="audio1"
+                src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                controls>
+                Browser kamu tidak mendukung tag audio.
+            </audio>
+            <button class="btn-secondary" onclick="toggleAudio(1)">▶ Play / ⏸ Pause</button>
+        </div>
+
+        <p style="text-align:left; margin:0 0 6px;"><strong>Episode 02 — Data Science 101</strong></p>
+        <div class="audio-controls">
+            <audio id="audio2"
+                src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+                controls>
+                Browser kamu tidak mendukung tag audio.
+            </audio>
+            <button class="btn-secondary" onclick="toggleAudio(2)">▶ Play / ⏸ Pause</button>
+        </div>
+
+        <button class="btn-secondary" onclick="infoAudio()">ℹ Info Podcast</button>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Tech Community — Semua Hak Dilindungi
+</footer>
+
+<script>
+    function gantiGambar(thumb, src, keterangan) {
+        document.getElementById("gambarUtama").src = src;
+        document.getElementById("keteranganGambar").textContent = keterangan;
+        document.querySelectorAll(".thumb-row img").forEach(function(t) {
+            t.classList.remove("active");
+        });
+        thumb.classList.add("active");
+    }
+
+    function infoGambar() {
+        alert("📸 Foto-foto ini menampilkan suasana belajar dan kegiatan Tech Community.\n\nKlik thumbnail di bawah gambar untuk mengganti foto yang ditampilkan.");
+    }
+
+    function infoVideo() {
+        alert("🎬 Video ini berasal dari channel YouTube freeCodeCamp.\n\nfreeCodeCamp menyediakan ratusan tutorial gratis di bidang pemrograman dan teknologi.");
+    }
+
+    function toggleAudio(n) {
+        var audio = document.getElementById("audio" + n);
+        if (audio.paused) {
+            audio.play();
+        } else {
+            audio.pause();
+        }
+    }
+
+    function infoAudio() {
+        alert("🎙️ Tech Community Podcast membahas topik-topik teknologi terkini.\n\nKamu bisa menggunakan tombol Play/Pause atau kontrol bawaan pemutar audio.");
+    }
+</script>
+
+</body>
+</html>
